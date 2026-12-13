@@ -1,0 +1,15 @@
+{
+  "PF1TO": {
+    "Section": "Token Override",
+    "Enabled": "Override token image",
+    "EnabledHint": "While this is active (buff on, feature enabled, item equipped), tokens of the owning actor use the image below.",
+    "Image": "Token image",
+    "Random": "Randomize wildcard images",
+    "RandomHint": "Same as the normal token setting: if the path has a * wildcard, each token picks a random match.",
+    "Priority": "Priority",
+    "PriorityHint": "When several active items have overrides, the highest priority wins.",
+    "Model": "3D model (3D Canvas)",
+    "ModelEnabled": "Override 3D model",
+    "Browse": "Browse files"
+  }
+}

@@ -1,0 +1,44 @@
+{{!-- Part 3b: the section shown in the Advanced tab --}}
+<div class="pf1to-section">
+  <h3 class="form-header">{{localize "PF1TO.Section"}}</h3>
+
+  <div class="form-group">
+    <label>{{localize "PF1TO.Enabled"}}</label>
+    <input type="checkbox" name="{{P}}.enabled" {{checked cfg.enabled}} {{#unless editable}}disabled{{/unless}}>
+    <p class="hint notes">{{localize "PF1TO.EnabledHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1TO.Image"}}</label>
+    <div class="form-fields">
+      <input type="text" name="{{P}}.img" value="{{cfg.img}}" placeholder="path/to/image*.webp" {{#unless editable}}disabled{{/unless}}>
+      {{#if editable}}<button type="button" class="pf1to-browse" data-type="imagevideo" data-target="{{P}}.img" title="{{localize "PF1TO.Browse"}}"><i class="fas fa-file-import"></i></button>{{/if}}
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1TO.Random"}}</label>
+    <input type="checkbox" name="{{P}}.randomImg" {{checked cfg.randomImg}} {{#unless editable}}disabled{{/unless}}>
+    <p class="hint notes">{{localize "PF1TO.RandomHint"}}</p>
+  </div>
+
+  <div class="form-group">
+    <label>{{localize "PF1TO.Priority"}}</label>
+    <input type="number" step="1" name="{{P}}.priority" value="{{cfg.priority}}" data-dtype="Number" {{#unless editable}}disabled{{/unless}}>
+    <p class="hint notes">{{localize "PF1TO.PriorityHint"}}</p>
+  </div>
+
+  {{#if show3d}}
+  <div class="form-group">
+    <label>{{localize "PF1TO.ModelEnabled"}}</label>
+    <input type="checkbox" name="{{P}}.modelEnabled" {{checked cfg.modelEnabled}} {{#unless editable}}disabled{{/unless}}>
+  </div>
+  <div class="form-group">
+    <label>{{localize "PF1TO.Model"}}</label>
+    <div class="form-fields">
+      <input type="text" name="{{P}}.model" value="{{cfg.model}}" placeholder="path/to/model*.glb" {{#unless editable}}disabled{{/unless}}>
+      {{#if editable}}<button type="button" class="pf1to-browse" data-type="any" data-target="{{P}}.model" title="{{localize "PF1TO.Browse"}}"><i class="fas fa-file-import"></i></button>{{/if}}
+    </div>
+  </div>
+  {{/if}}
+</div>
