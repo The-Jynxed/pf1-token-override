@@ -19,6 +19,9 @@ Then open your PF1 world and enable **PF1 Item Token Override** in *Manage Modul
 
 ## Compatibility
 
-Foundry v12 and v13, Pathfinder 1e system v11 or later. 3D Canvas is optional.
+- **Foundry v14** with Pathfinder 1e **v12**
+- **Foundry v12 or v13** with Pathfinder 1e **v11**
 
-This is an early version (0.1.0). See `HANDOFF.md` for what still needs checking in a live world.
+3D Canvas is optional.
+
+This is an early version. See `HANDOFF.md` for what still needs checking in a live world.

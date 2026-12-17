@@ -4,8 +4,15 @@ import { MODULE_ID, SUPPORTED_TYPES, getConfig, has3DCanvas, FilePickerClass } f
 const P = `flags.${MODULE_ID}.config`;
 
 export function registerSheetHooks() {
-  // PF1 v11 item sheets are ItemSheetPF (and subclasses); the generic hook covers them all.
+  // PF1 v11 (Foundry v12/v13) item sheets are Application V1 sheets: "renderItemSheet".
   Hooks.on("renderItemSheet", onRender);
+  // PF1 v12 (Foundry v14) item sheets are ItemSheetV2 sheets: "renderItemSheetV2".
+  Hooks.on("renderItemSheetV2", onRender);
+}
+
+/** PF1 v12 sheets keep submitOnChange under options.form; PF1 v11 sheets keep it on options. */
+function submitsOnChange(app) {
+  return !!(app.options?.form?.submitOnChange ?? app.options?.submitOnChange);
 }
 
 async function onRender(app, html) {
@@ -42,7 +49,7 @@ async function onRender(app, html) {
   // Fallback for sheets that don't: save the field ourselves.
   section.querySelectorAll("input").forEach(input => {
     input.addEventListener("change", async ev => {
-      if (app.options?.submitOnChange) return;
+      if (submitsOnChange(app)) return;
       ev.stopPropagation();
       const value = input.type === "checkbox" ? input.checked : input.type === "number" ? Number(input.value) : input.value;
       await item.update({ [input.name]: value });

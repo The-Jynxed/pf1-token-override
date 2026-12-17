@@ -1,6 +1,6 @@
 # PF1 Item Token Override: handoff notes
 
-Foundry v12/v13, PF1 system v11. Optional 3D Canvas (`levels-3d-preview`).
+Foundry v12/v13 with PF1 v11, or Foundry v14 with PF1 v12. Optional 3D Canvas (`levels-3d-preview`).
 
 ## What it does
 - Adds a **Token Override** section to the Advanced tab of buff, feature and physical item sheets.
@@ -19,10 +19,10 @@ Foundry v12/v13, PF1 system v11. Optional 3D Canvas (`levels-3d-preview`).
 5. `scripts/main.js`: hooks (item create/update/delete, token create, canvasReady).
 
 ## Things to check in a live world (couldn't test here)
-1. PF1 v11 sheets: confirm the Advanced tab selector is `.tab[data-tab="advanced"]` and that the fields save on change.
+1. PF1 sheets: confirm the section appears on the Advanced tab and the fields save on change. On PF1 v12 (Foundry v14) the item sheets are ItemSheetV2, hooked with `renderItemSheetV2`; their Advanced tab is still `.tab[data-tab="advanced"]` and they submit on change (checked against the PF1 v12.0 source, not in a live world).
 2. `item.isActive` for each type (buff, feat, equipment, weapon). Supported types are listed in `SUPPORTED_TYPES`.
-3. 3D Canvas model flag: assumed `flags.levels-3d-preview.model3d`. If models don't swap, check a token's flags in the console and change `CANVAS3D_MODEL_KEY`.
-4. If a token had no 3D model before, restoring writes an empty string instead of removing the flag. Change to `-=model3d` if that causes problems.
+3. 3D Canvas model flag: `flags.levels-3d-preview.model3d` (confirmed in 3D Canvas 10.6.10 source). If models don't swap, check a token's flags in the console and change `CANVAS3D_MODEL_KEY`.
+4. If a token had no 3D model before, restoring writes an empty string instead of removing the flag. Change it to a deletion (`_del` on v14) if that causes problems.
 5. Unlinked tokens only react to their own (synthetic actor's) items, not to changes on the base actor.
 
 ## Console helpers

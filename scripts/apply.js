@@ -48,8 +48,13 @@ export async function refreshToken(tokenDoc, actor = tokenDoc.actor) {
 
   if (!Object.keys(update).length) return;
   update[`flags.${MODULE_ID}.state`] = state;
-  // Foundry merges flags, so removed keys need the -= form.
-  for (const k of ["img", "model"]) if (!(k in state)) update[`flags.${MODULE_ID}.state.-=${k}`] = null;
+  // Foundry merges flags, so removed keys must be deleted explicitly:
+  // with the _del operator on Foundry v14, or the older "-=" key form on v12/v13.
+  for (const k of ["img", "model"]) {
+    if (k in state) continue;
+    if (globalThis._del !== undefined) update[`flags.${MODULE_ID}.state.${k}`] = globalThis._del;
+    else update[`flags.${MODULE_ID}.state.-=${k}`] = null;
+  }
   await tokenDoc.update(update, { [MODULE_ID]: true });
 }
 
